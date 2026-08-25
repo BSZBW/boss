@@ -31,3 +31,10 @@ local/DirLocations.ini
 local/config/vufind.bak
 local/config/vufind/*
 !local/config/vufind/README.txt
+
+#BSZ additions
+
+#Ignore both local directory and symlink (just to be safe)
+local
+local/
+.idea/
