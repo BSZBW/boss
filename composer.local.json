@@ -1,7 +1,8 @@
 {
     "autoload": {
         "psr-4": {
-            "Boss\\": ["module/Boss/src/Boss", "module/Boss"]
+            "Boss\\": ["module/Boss/src/Boss", "module/Boss"],
+            "IllPortal\\": ["module/IllPortal/src/IllPortal", "module/IllPortal"]
         }
     }
 }
