@@ -38,6 +38,14 @@ $config = [
                     'hanApi' => 'Boss\AjaxHandler\GetHanId'
                 ]
             ],
+            'auth' => [
+                'factories' => [
+                    'Boss\Auth\Koha' => 'Boss\Auth\KohaFactory'
+                ],
+                'aliases' => [
+                    'koha' => 'Boss\Auth\Koha',
+                ]
+            ],
             'recorddriver' => [
                 'factories' => [
                     'Boss\RecordDriver\SolrGviMarc' => 'VuFind\RecordDriver\SolrDefaultFactory',
