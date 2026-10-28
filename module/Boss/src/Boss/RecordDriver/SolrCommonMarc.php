@@ -38,7 +38,7 @@ namespace Boss\RecordDriver;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://www.bsz-bw.de/boss.html
  */
-class SolrCommonMarc extends VuFind\RecordDriver\SolrMarc
+class SolrCommonMarc extends \VuFind\RecordDriver\SolrMarc
 {
 
 }

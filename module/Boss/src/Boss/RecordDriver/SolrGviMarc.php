@@ -40,7 +40,7 @@ namespace Boss\RecordDriver;
  * @license  http://opensource.org/licenses/gpl-2.0.php GNU General Public License
  * @link     https://www.bsz-bw.de/boss.html
  */
-class SolrGviMarc extends AbstractSolrMarc
+class SolrGviMarc extends SolrCommonMarc
 {
 
 }
