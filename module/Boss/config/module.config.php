@@ -30,10 +30,12 @@ $config = [
         'plugin_managers' => [
             'ajaxhandler' => [
                 'factories' => [
-                    'Boss\AjaxHandler\DedupCheckbox' => 'Boss\AjaxHandler\DedupCheckboxFactory'
+                    'Boss\AjaxHandler\DedupCheckbox' => 'Boss\AjaxHandler\DedupCheckboxFactory',
+                    'Boss\AjaxHandler\GetHanId' => 'Boss\AjaxHandler\GetHanIdFactory'
                 ],
                 'aliases' => [
-                    'dedupCheckbox' => 'Boss\AjaxHandler\DedupCheckbox'
+                    'dedupCheckbox' => 'Boss\AjaxHandler\DedupCheckbox',
+                    'hanApi' => 'Boss\AjaxHandler\GetHanId'
                 ]
             ],
             'recorddriver' => [
