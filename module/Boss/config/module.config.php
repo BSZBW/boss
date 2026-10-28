@@ -27,6 +27,14 @@ $config = [
     ],
     'vufind' => [
         'plugin_managers' => [
+            'ajaxhandler' => [
+                'factories' => [
+                    'Boss\AjaxHandler\DedupCheckbox' => 'Boss\AjaxHandler\DedupCheckboxFactory'
+                ],
+                'aliases' => [
+                    'dedupCheckbox' => 'Boss\AjaxHandler\DedupCheckbox'
+                ]
+            ],
             'recorddriver' => [
                 'factories' => [
                     'Boss\RecordDriver\SolrGviMarc' => 'VuFind\RecordDriver\SolrDefaultFactory',
