@@ -18,6 +18,7 @@ $config = [
     ],
     'service_manager' => [
         'factories' => [
+            'Boss\Config\Client' => 'Boss\Config\ClientFactory',
             'Boss\RecordDriver\PluginManager' => 'VuFind\ServiceManager\AbstractPluginManagerFactory',
             'Boss\Session\Storage' => 'Boss\Session\StorageFactory',
         ],
