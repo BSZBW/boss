@@ -18,7 +18,8 @@ $config = [
     ],
     'service_manager' => [
         'factories' => [
-            'Boss\RecordDriver\PluginManager' => 'VuFind\ServiceManager\AbstractPluginManagerFactory'
+            'Boss\RecordDriver\PluginManager' => 'VuFind\ServiceManager\AbstractPluginManagerFactory',
+            'Boss\Session\Storage' => 'Boss\Session\StorageFactory',
         ],
         'aliases' => [
             'VuFind\RecordDriver\PluginManager' => 'Boss\RecordDriver\PluginManager'
