@@ -18,10 +18,10 @@ $config = [
     ],
     'service_manager' => [
         'factories' => [
-
+            'Boss\RecordDriver\PluginManager' => 'VuFind\ServiceManager\AbstractPluginManagerFactory'
         ],
         'aliases' => [
-
+            'VuFind\RecordDriver\PluginManager' => 'Boss\RecordDriver\PluginManager'
         ]
     ],
     'vufind' => [
@@ -31,7 +31,9 @@ $config = [
                     'Boss\RecordDriver\SolrGviMarc' => 'VuFind\RecordDriver\SolrDefaultFactory',
                     'Boss\RecordDriver\SolrFindexMarc' => 'VuFind\RecordDriver\SolrDefaultFactory',
                     'Boss\RecordDriver\Search2GviMarc' => 'VuFind\RecordDriver\Search2DefaultFactory',
-                    'Boss\RecordDriver\Search2FindexMarc' => 'VuFind\RecordDriver\Search2DefaultFactory'
+                    'Boss\RecordDriver\Search2FindexMarc' => 'VuFind\RecordDriver\Search2DefaultFactory',
+                    'Boss\RecordDriver\IllFindexMarc' => 'Boss\RecordDriver\IllDefaultFactory',
+                    'Boss\RecordDriver\IllGviMarc' => 'Boss\RecordDriver\IllDefaultFactory'
                 ],
                 'aliases' => [
                     'SolrGviMarcDE101' => 'Boss\RecordDriver\SolrGviMarc',
@@ -55,9 +57,49 @@ $config = [
                     'Search2GviMarcDE605' => 'Boss\RecordDriver\Search2GviMarc',
                     'Search2GviMarcDE627' => 'Boss\RecordDriver\Search2GviMarc',
                     'Search2GviMarcATOBV' => 'Boss\RecordDriver\Search2GviMarc',
-                    'Search2Marc' => 'Boss\RecordDriver\Search2FindexMarc'
+                    'Search2Marc' => 'Boss\RecordDriver\Search2FindexMarc',
+                    'IllGviMarcDE101' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllGviMarcDE576' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllGviMarcDE600' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllGviMarcDE601' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllGviMarcDE602' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllGviMarcDE603' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllGviMarcDE604' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllGviMarcDE605' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllGviMarcDE627' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllGviMarcATOBV' => 'Boss\RecordDriver\IllGviMarc',
+                    'IllMarc' => 'Boss\RecordDriver\IllFindexMarc'
                 ],
             ],
+            'search_backend' => [
+                'factories' => [
+                    'Ill' => 'Boss\Search\Factory\IllBackendFactory'
+                ]
+            ],
+            'search_options' => [
+                'factories' => [
+                    'Boss\Search\Ill\Options' => 'VuFind\Search\Options\OptionsFactory'
+                ],
+                'aliases' => [
+                    'Ill' => 'Boss\Search\Ill\Options'
+                ]
+            ],
+            'search_params' => [
+                'factories' => [
+                    'Boss\Search\Ill\Params' => 'VuFind\Search\Solr\ParamsFactory'
+                ],
+                'aliases' => [
+                    'Ill' => 'Boss\Search\Ill\Params'
+                ]
+            ],
+            'search_results' => [
+                'factories' => [
+                    'Boss\Search\Ill\Results' => 'Boss\Search\Ill\ResultsFactory'
+                ],
+                'aliases' => [
+                    'Ill' => 'Boss\Search\Ill\Results'
+                ]
+            ]
         ]
     ]
 ];
