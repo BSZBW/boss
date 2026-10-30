@@ -11,6 +11,15 @@ $config = [
             'VuFind\Controller\CoverController' => 'Boss\Controller\CoverController'
         ]
     ],
+    'ils_driver' => [
+        'factories' => [
+            'Bsz\ILS\Driver\Folio' => 'VuFind\ILS\Driver\FolioFactory'
+        ],
+        'aliases' => [
+            'VuFind\ILS\Driver\Folio' => 'Bsz\ILS\Driver\Folio'
+        ]
+
+    ],
     'router' => [
         'routes' => [
 
