@@ -5,10 +5,10 @@ namespace Boss\Module\Config;
 $config = [
     'controllers' => [
         'factories' => [
-
+            'Boss\Controller\CoverController' => 'VuFind\Controller\CoverControllerFactory'
         ],
         'aliases' => [
-
+            'VuFind\Controller\CoverController' => 'Boss\Controller\CoverController'
         ]
     ],
     'router' => [
