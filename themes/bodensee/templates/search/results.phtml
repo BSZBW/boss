@@ -111,7 +111,7 @@
      </form>
 
       <div class="searchtools hidden-print finger-friendly-icons">
-        <strong><?=$this->transEsc('Search Tools')?>:</strong><a href="<?=$this->results->getUrlQuery()->setViewParam('rss')?>"><i class="fa fa-rss"></i><span class="text hidden-xs"><?=$this->transEsc('Get RSS Feed')?></span></a>
+        <strong><?=$this->transEsc('Search Tools')?>:</strong><?php if (!$this->client()->is('hide_rss_feed')): ?><a href="<?=$this->results->getUrlQuery()->setViewParam('rss')?>"><i class="fa fa-rss"></i><span class="text hidden-xs"><?=$this->transEsc('Get RSS Feed')?></span></a><?php endif; ?>
         <!--&mdash;-->
         <a href="<?=$this->url('search-email')?>" class="mailSearch modal-link" id="mailSearch<?=$this->escapeHtmlAttr($this->results->getSearchId())?>" title="<?=$this->transEsc('Email this Search')?>"><i class="fa fa-envelope"></i><span class="text"><?=$this->transEsc('Email this Search')?></span></a>
         <!--&mdash;-->
