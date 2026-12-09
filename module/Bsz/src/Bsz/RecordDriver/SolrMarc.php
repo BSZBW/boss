@@ -875,4 +875,19 @@ class SolrMarc extends \VuFind\RecordDriver\SolrMarc
         return $this->getLocalUrls();
     }
 
+    public function getUniformTitle()
+    {
+        $f240 = $this->getField('240');
+        return $this->getSubfield($f240, 'a');
+    }
+
+    public function getLanguageNotes()
+    {
+        $retVal = [];
+        foreach ($this->getFields('546') as $field) {
+            $retVal[] = $this->getSubfield($field, 'a');
+        }
+        return $retVal;
+    }
+
 }
