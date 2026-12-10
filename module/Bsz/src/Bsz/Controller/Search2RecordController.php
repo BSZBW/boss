@@ -197,9 +197,10 @@ class Search2RecordController extends \VuFind\Controller\Search2recordController
         }
         $client = $this->serviceLocator->get('Bsz\Config\Client');
         $from = $client->ILL->replyAddress;
+        $tag = $client->getTag();
 
         $body = $this->getViewRenderer()->partial(
-            'Email/ill-confirm.phtml',
+            'Email/' . $tag . '/ill-confirm.phtml',
             ['orderTitle' => $title, 'orderId' => $orderId, 'orderPlace' => $orderPlace]
         );
 
