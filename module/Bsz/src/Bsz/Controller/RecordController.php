@@ -189,9 +189,10 @@ class RecordController extends \VuFind\Controller\RecordController implements Lo
         }
         $client = $this->serviceLocator->get('Bsz\Config\Client');
         $from = $client->ILL->replyAddress;
+        $tag = $client->getTag();
 
         $body = $this->getViewRenderer()->partial(
-            'Email/ill-confirm.phtml',
+            'Email/' . $tag . '/ill-confirm.phtml',
             ['orderTitle' => $title, 'orderId' => $orderId, 'orderPlace' => $orderPlace]
         );
 
