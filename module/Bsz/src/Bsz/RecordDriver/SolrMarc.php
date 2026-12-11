@@ -584,47 +584,30 @@ class SolrMarc extends \VuFind\RecordDriver\SolrMarc
         }
 
         $retVal = [];
-        $f561 = $this->getFields('561');
-        foreach ($f561 as $field) {
-            $entry = [];
-
-            $sf5 = $this->getSubfield($field, '5');
-            if ($isils != ['*'] && !in_array($sf5, $isils)) {
+        $f361 = $this->getFields("361");
+        foreach ($f361 as $field) {
+            if (!is_array($field)) {
                 continue;
             }
-            $sf3 = $this->getSubfield($field, '3');
-            if (isset($sf3)) {
-                $pos = strpos($sf3, 'Signatur');
-                if ($pos !== false) {
-                    $entry['signature'] = substr($sf3, $pos);
+            $sf5 = $this->getSubfield($field, '5');
+            if (!in_array('*', $isils) && !in_array($sf5, $isils)) {
+                continue;
+            }
+
+            $entry = [];
+            foreach (['s', '3', 'o', 'a', 'f', 'k', 'l', 'z', 'u'] as $sf) {
+                $entry[$sf] = $this->getSubfield($field, $sf);
+            }
+
+            $sf0 = $this->getSubfields($field, '0');
+            foreach ($sf0 as $id) {
+                if (str_starts_with($id, '(DE-588)')) {
+                    $entry['0'] = substr($id, 8);
+                    break;
                 }
             }
 
-            $sfa = $this->getSubfield($field, 'a');
-            if (isset($sfa)) {
-                $data = explode(' / ', $sfa);
-
-                $subData = explode(';', $data[0]);
-                $splittedName = explode(':', $subData[0], 2);
-                if (count($splittedName) > 1) {
-                    $entry['header'] = $splittedName[0];
-                    $entry['name'] = trim($splittedName[1]);
-                } else {
-                    $entry['name'] = $splittedName[0];
-                }
-
-                if (count($subData) > 1) {
-                    $gnd = $this->gndIdFromLink($subData[1]);
-                    if ($gnd) {
-                        $entry['gnd'] = $gnd;
-                    }
-                }
-                $entry['details'] = array_slice($data, 1);
-            }
-
-            if (!empty($entry)) {
-                $retVal[] = $entry;
-            }
+            $retVal[] = array_filter($entry);
         }
 
         return $retVal;

@@ -1,31 +1,39 @@
 <?php $count = 0; ?>
 <?php foreach ($this->data as $item): ?>
-    <?php if ($count > 0):?><br><?php endif; ?>
-
-    <?php if (isset($item['signature'])): ?>
-        <?= $this->escapeHtml($item['signature']) ?>
+  <?php if ($count > 0):?><br><br><?php endif; ?>
+  <?php if(isset($item['s'])): ?>
+    Signatur: <?= $item['s'] ?>
+  <?php endif; ?>
+  <?php if(isset($item['3'])): ?>
+    , <?= $this->escapeHtml($item['3']) ?>
+  <?php endif; ?>
+  <?php if(isset($item['o'])): ?>
+    | <?= $this->escapeHtml($item['o']) ?>:
+  <?php endif; ?>
+  <?php if (isset($item['a'])): ?>
+    <?php if (isset($item['0'])): ?>
+      <a class="external hasicon" data-toggle="tooltip" title="<?=$this->transEsc('DNB_link')?>" href="<?=$this->gndLink()->fromExplore($item['0'])?>">
+         <?= $this->escapeHtml($item['a']) ?> <i class="fa fa-info-circle"></i>
+      </a>
+    <?php else: ?>
+      <?= $this->escapeHtml($item['a']) ?>
     <?php endif; ?>
+  <?php endif; ?>
+  <?php if(isset($item['f'])): ?>
+    | <?= $this->escapeHtml($item['f']) ?>
+  <?php endif; ?>
+  <?php if(isset($item['k'])): ?>
+    | <?= $this->escapeHtml($item['k']) ?>
+  <?php endif; ?>
+  <?php if(isset($item['l'])): ?>
+    | <?= $this->escapeHtml($item['l']) ?>
+  <?php endif; ?>
+  <?php if(isset($item['z'])): ?>
+    | <?= $this->escapeHtml($item['z']) ?>
+  <?php endif; ?>
+  <?php if(isset($item['u'])): ?>
+    | <?= $this->escapeHtml($item['u']) ?>
+  <?php endif; ?>
 
-    <?php if (isset($item['header'])): ?>
-        <?= $this->escapeHtml($item['header']) . ": " ?>
-    <?php endif;?>
-
-    <?php if (isset($item['name'])): ?>
-        <?php if (isset($item['gnd'])): ?>
-            <a class="external hasicon" data-toggle="tooltip" title="<?=$this->transEsc('DNB_link')?>" href="<?=$this->gndLink()->fromExplore($item['gnd'])?>">
-                <?= $this->escapeHtml($item['name']) ?>
-                <i class="fa fa-info-circle"></i>
-            </a>
-        <?php else: ?>
-            <?= $this->escapeHtml($item['name']) ?>
-        <?php endif; ?>
-    <?php endif; ?>
-
-    <?php if (isset($item['details'])): ?>
-        <?php foreach ($item['details'] as $detail): ?>
-            <?= ' | ' . $this->escapeHtml($detail) ?>
-        <?php endforeach; ?>
-    <?php endif; ?>
-
-    <?php $count++; ?>
+  <?php $count++; ?>
 <?php endforeach; ?>
