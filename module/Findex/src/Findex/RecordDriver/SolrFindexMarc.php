@@ -646,16 +646,22 @@ class SolrFindexMarc extends SolrMarc implements Constants
                 $entry['storage'] = $sff;
             }
 
-            $sfk = $this->getSubfield($field, 'k');
-            if("--%%--" != $sfk) {
-                $start = strpos($sfk, '***');
-                if ($start !== false){
-                    $sfk = substr($sfk, $start + 3);
+
+            $sfk = $this->getSubfields($field, 'k');
+            $comments = [];
+            foreach ($sfk as $sf) {
+                if ($sf == '--%%--') {
+                    continue;
                 }
-                if(!empty($sfk)) {
-                    $entry['notes'] = $sfk;
+                $start = strpos($sf, '***');
+                if ($start !== false) {
+                    $sf = substr($sf, $start+3);
+                }
+                if(!empty($sf)) {
+                    $comments[] = $sf;
                 }
             }
+            $entry['notes'] = implode('; ', $comments);
 
             $sfg = $this->getSubfield($field, 'g');
             if(!empty($sfg) && "--%%--" !== $sfg) {
@@ -666,24 +672,10 @@ class SolrFindexMarc extends SolrMarc implements Constants
                 }
             }
 
-            $sfj = $this->getSubfield($field, 'j');
-            switch ($sfj) {
-                case 'l':
-                case "--%%--":
-                    $entry['availability'] = 'c';
-                    break;
-                case 'a':
-                    $entry['availability'] = 'a';
-                    break;
-                case 'k':
-                    $entry['availability'] = 'b';
-                    break;
-                case 'n':
-                    $entry['availability'] = 'N';
-                    break;
-                case 'e':
-                    $entry['availability'] = 'e';
-                    break;
+            $entry['availability'] = true;
+            $sfe = $this->getSubfield($field, 'e');
+            if(!empty($sfe)) {
+                $entry['status'] = $sfe;
             }
 
             if (!empty($entry)) {
