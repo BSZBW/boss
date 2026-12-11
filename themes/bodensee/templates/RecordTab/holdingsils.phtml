@@ -20,6 +20,8 @@
         $offlineMode = 'ils-offline';
     }
 
+    $mainConfig = $this->config()->get('config');
+
     // Set page title.
     $this->headTitle($this->translate('Holdings') . ': ' . preg_replace('/|/', '', $this->driver->getBreadcrumb()));
 ?>
@@ -101,4 +103,7 @@
             <?=$this->recordLink()->linkPPNButton($this->driver) ?>
         <? endif; ?>
     <?php endif; ?>
+    <?php if ($mainConfig->Feedback->show_in_holdings ?? false): ?>
+        <a href="mailto:<?=$mainConfig->Feedback->recipient_email?>" class="btn btn-primary"><?=$this->transEsc('make_appointment')?></a>
+    <?php endif;?>
 <?php endif; ?>
