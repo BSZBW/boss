@@ -458,7 +458,12 @@ class SolrFindexMarc extends SolrMarc implements Constants
 
     public function getLocalSubjects()
     {
-        $fields = $this->getFields('982');
+        return $this->getSubjectsFromField('982');
+    }
+
+    public function getSubjectsFromField(string $fieldTag): array
+    {
+        $fields = $this->getFields($fieldTag);
         $isils = $this->mainConfig->getIsils();
         $output = [];
         foreach ($fields as $field) {
