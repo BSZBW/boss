@@ -45,7 +45,7 @@
     <?php $status = $row['availability']->getStatusDescription(); ?>
     <?php if (!empty($status)): ?>
         <dt><?=$this->transEsc('Bestandsangaben')?></dt>
-        <dd><?=$this->escapeHtml($status)?></dd>
+        <dd><?=$this->transEsc('Loan::'.$status)?></dd>
     <? endif; ?>
     </dl>
     <?php if(!$this->client()->is('only_one_holds_button')): ?>
