@@ -33,6 +33,9 @@ $config = [
         ],
         'aliases' => [
             'VuFind\RecordDriver\PluginManager' => 'Boss\RecordDriver\PluginManager'
+        ],
+        'initializers' => [
+            'Boss\ServiceManager\ServiceInitializer'
         ]
     ],
     'vufind' => [
